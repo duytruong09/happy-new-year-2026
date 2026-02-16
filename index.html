@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎊 Chúc Mừng Năm Mới 2026 🎊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fireworks background */
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 40px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Year 2026 */
+        .year {
+            font-size: 120px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 40px rgba(118, 75, 162, 0.8));
+            }
+        }
+
+        /* Title */
+        h1 {
+            font-size: 48px;
+            color: #333;
+            margin-bottom: 30px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Wishes container */
+        .wishes {
+            margin: 40px 0;
+        }
+
+        .wish-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px 30px;
+            margin: 15px 0;
+            border-radius: 15px;
+            font-size: 20px;
+            line-height: 1.6;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .wish-item:nth-child(1) { animation-delay: 0.2s; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .wish-item:nth-child(2) { animation-delay: 0.4s; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .wish-item:nth-child(3) { animation-delay: 0.6s; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .wish-item:nth-child(4) { animation-delay: 0.8s; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .wish-item:nth-child(5) { animation-delay: 1s; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .wish-item:nth-child(6) { animation-delay: 1.2s; background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .wish-item:nth-child(7) { animation-delay: 1.4s; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .wish-item .icon {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            font-size: 18px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .footer .heart {
+            color: #f5576c;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .year {
+                font-size: 80px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .wish-item {
+                font-size: 18px;
+                padding: 15px 20px;
+            }
+        }
+
+        /* Button */
+        .button {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Fireworks container -->
+    <div class="fireworks" id="fireworks"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <div class="year">2026</div>
+        <h1>🎊 CHÚC MỪNG NĂM MỚI 🎊</h1>
+
+        <div class="wishes">
+            <div class="wish-item">
+                <span class="icon">🏆</span>
+                <strong>Sự nghiệp thăng tiến</strong> - Đạt được những mục tiêu cao nhất, thành công vượt mong đợi
+            </div>
+
+            <div class="wish-item">
+                <span class="icon">💰</span>
+                <strong>Tài lộc dồi dào</strong> - Tiền vào như nước, của cải sung túc, đầu tư sinh lời
+            </div>
+
+            <div class="wish-item">
+                <span class="icon">❤️</span>
+                <strong>Sức khỏe dồi dào</strong> - Khỏe mạnh trọn vẹn, tinh thần sảng khoái, năng lượng tràn đầy
+            </div>
+
+            <div class="wish-item">
+                <span class="icon">👨‍👩‍👧‍👦</span>
+                <strong>Gia đình hạnh phúc</strong> - Sum vầy đầm ấm, yêu thương gắn kết, niềm vui trọn vẹn
+            </div>
+
+            <div class="wish-item">
+                <span class="icon">🎓</span>
+                <strong>Học hành tiến bộ</strong> - Kiến thức uyên thâm, kỹ năng thăng hoa, phát triển bản thân
+            </div>
+
+            <div class="wish-item">
+                <span class="icon">🌟</span>
+                <strong>Mọi điều như ý</strong> - Vạn sự hanh thông, may mắn suôn sẻ, ước mơ thành hiện thực
+            </div>
+
+            <div class="wish-item">
+                <span class="icon">🚀</span>
+                <strong>Năm mới - Khởi đầu mới</strong> - Cơ hội rộng mở, thử thách vượt qua, tương lai rực rỡ
+            </div>
+        </div>
+
+        <div class="footer">
+            Chúc bạn một năm 2026 tràn đầy niềm vui và hạnh phúc <span class="heart">♥</span>
+        </div>
+
+        <button class="button" onclick="launchFireworks()">🎆 Bắn pháo hoa! 🎆</button>
+    </div>
+
+    <script>
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#f093fb', '#f5576c', '#4facfe', '#00f2fe', '#43e97b', '#38f9d7', '#fa709a', '#fee140'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+
+        // Create fireworks
+        function createFirework(x, y) {
+            const colors = ['#ff0000', '#ff7f00', '#ffff00', '#00ff00', '#0000ff', '#4b0082', '#9400d3'];
+            const particles = 30;
+
+            for (let i = 0; i < particles; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                const angle = (Math.PI * 2 * i) / particles;
+                const velocity = 50 + Math.random() * 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                firework.style.setProperty('--tx', tx + 'px');
+                firework.style.setProperty('--ty', ty + 'px');
+
+                document.getElementById('fireworks').appendChild(firework);
+
+                setTimeout(() => firework.remove(), 1500);
+            }
+        }
+
+        // Launch fireworks on button click
+        function launchFireworks() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.6;
+                    createFirework(x, y);
+                }, i * 300);
+            }
+        }
+
+        // Auto launch fireworks periodically
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight * 0.5;
+                createFirework(x, y);
+            }
+        }, 2000);
+
+        // Initial confetti
+        createConfetti();
+        setInterval(createConfetti, 5000);
+
+        // Auto launch fireworks on load
+        window.addEventListener('load', () => {
+            setTimeout(launchFireworks, 1000);
+        });
+    </script>
+</body>
+</html>
